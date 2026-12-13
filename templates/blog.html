@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import entry %}
+{% block title %}{{ t.blog }} · {{ t[filter] }} · {{ site.name }}{% endblock %}
+{% block content %}
+<section class="column">
+  <h1>{{ t.blog }}</h1>
+  <nav class="filters" aria-label="{{ '按类型筛选' if zh else 'Filter by type' }}">
+    {% for key, file in [('all','blog.html'),('essay','essay.html'),('note','note.html')] %}
+    <a href="{{ nav(file) }}"{% if filter == key %} aria-current="page"{% endif %}>{{ t[key] }}</a>
+    {% endfor %}
+  </nav>
+  <div class="stream">
+    {% for post in posts %}
+      {{ entry(post,t,href,languages) }}
+    {% else %}
+      <p class="quiet">{{ '这里还没有文章。' if zh else 'No entries yet.' }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

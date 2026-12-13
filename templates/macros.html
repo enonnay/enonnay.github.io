@@ -1,0 +1,53 @@
+{% from 'icons.html' import icon %}
+{% macro contact(app, label, value, url='') %}
+  {% if url %}
+  <a class="contact" href="{{ url }}"{% if app in ('github', 'x') %} rel="me"{% endif %}>
+  {% else %}
+  <div class="contact">
+  {% endif %}
+    {{ icon(app) }}
+    <span class="contact-label">{{ label }}</span>
+    <span class="contact-value">{{ value }}</span>
+  {% if url %}</a>{% else %}</div>{% endif %}
+{% endmacro %}
+{% macro entry(post, t, href, languages) %}
+  <div class="entry" data-kind="{{ post.kind }}">
+    <div class="meta"><time datetime="{{ post.date }}">{{ post.date }}</time><span>{{ t[post.kind] }}</span></div>
+    <div lang="{{ languages[post.lang].lang }}">
+      <h3><a href="{{ href(post.path) }}">{{ post.title }}</a></h3>
+      <p>{{ post.summary }}</p>
+    </div>
+  </div>
+{% endmacro %}
+{% macro resume(items, zh, compact=false) %}
+  {% if items %}
+    <ol class="cv">
+      {% for row in items %}
+        <li>
+          <span>{{ row.period }}</span>
+          <div>
+            {% set title %}{% if row.get('icon') %}{{ icon(row.icon) }}{% endif %}{{ row.title }}{% endset %}
+            {% if compact and row.get('links') %}
+            <strong><a href="{{ row.links[0].url }}">{{ title }}</a></strong>
+            {% else %}
+            <strong>{{ title }}</strong>
+            {% endif %}
+            {% if row.get('status') %}<small>{{ row.status }}</small>{% endif %}
+            <p>{{ row.detail }}</p>
+            {% if row.get('highlight') %}<p>{{ row.highlight }}</p>{% endif %}
+            {% if not compact %}
+              {% if row.get('more') %}<p>{{ row.more }}</p>{% endif %}
+              {% if row.get('links') %}
+              <div class="references">
+                {% for link in row.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+              </div>
+              {% endif %}
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="quiet">{{ '个人履历暂未公开。' if zh else 'No résumé entries are public yet.' }}</p>
+  {% endif %}
+{% endmacro %}

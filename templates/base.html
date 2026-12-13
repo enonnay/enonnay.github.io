@@ -1,0 +1,39 @@
+{% from 'icons.html' import icon %}
+<!doctype html>
+<html lang="{{ t.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="{% block description %}{{ profile.intro }}{% endblock %}">
+  {% if demo %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ href('style.css') }}">
+  {% if alternate %}<link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ href(alternate) }}">{% endif %}
+</head>
+<body>
+  <a class="skip" href="#content">{{ '跳至正文' if zh else 'Skip to content' }}</a>
+  {% if demo %}<p class="preview">{{ '演示预览 · 简介、经历和文章均为示例' if zh else 'Preview only · Sample bio, experience and posts' }}</p>{% endif %}
+  <div class="sheet">
+    <header class="mast">
+      <a class="name" href="{{ nav('index.html') }}">{{ site.name }}</a>
+      <nav aria-label="{{ '主导航' if zh else 'Main' }}">
+        {% for key, page in [('home','index.html'), ('blog','blog.html'), ('about','about.html')] %}
+          <a href="{{ nav(page) }}"{% if section == key %} aria-current="page"{% endif %}>{{ t[key] }}</a>
+        {% endfor %}
+        {% if alternate %}<a class="lang" hreflang="{{ 'en' if zh else 'zh-CN' }}" lang="{{ 'en' if zh else 'zh-CN' }}" href="{{ href(alternate) }}">{{ 'EN' if zh else '中文' }}</a>{% endif %}
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer>
+      <a href="{{ nav('about.html') }}#contact">{{ t.contact }}</a>
+      <a class="with-icon" href="{{ site.github }}" rel="me">{{ icon('github') }}GitHub</a>
+      {% if site.email and section == 'blog' %}<a class="with-icon" href="mailto:{{ site.email }}">{{ icon('email') }}{{ site.email }}</a>{% endif %}
+      <span>{{ site.name }}</span>
+      {% if section == 'home' %}
+      <small class="art-credit">{{ '插画改编自 Renee French 的' if zh else 'Illustration adapted from Renee French’s' }} <a href="https://go.dev/blog/gopher">Go Gopher</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+      {% endif %}
+    </footer>
+  </div>
+</body>
+</html>

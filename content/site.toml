@@ -1,0 +1,99 @@
+# 这里的资料会出现在公开页面中。
+name = "Enonnay"
+github = "https://github.com/enonnay"
+email = "enonnay1@gmail.com"
+x = "enonnay114514"
+wechat = "yanfq0"
+pick = ""
+
+[zh]
+intro = "我用 Go 开发云原生后端和 AI Agent 基础设施。最近的工作集中在沙箱隔离、任务调度和故障恢复。"
+bio = "一直热衷于软件底层。从 Linux、计算机网络到容器和沙箱，最近在研究 AI Agent 的运行环境。平时主要用 Go开发，喜欢通过写项目和参与开源来学习。折腾网络安全，偶尔做做 CTF/公益src"
+home_heading = "开源贡献"
+
+[zh.interests]
+"学校" = "北京邮电大学"
+"研究兴趣" = "我在研究如何评测 AI Agent 的可靠性，也在打磨自己的 AI Native Workflow。我尤其关注人与 Agent 在 Code Review 中的分工，以及如何划清交付边界、制定验收标准。 “Intelligence is cheap. Show me the verification.”"
+"网络安全" = "我在学 Linux 权限管理、进程隔离和内存安全，也在做一些 AI 逆向工程实践。"
+"竞赛与实践" = "我在 TSCTF-J 中获得第五名，向教育行业漏洞报告平台（EDUSRC）提交过多份漏洞报告。"
+"音乐" = "我是个重度音乐发烧友，也在学着自己做音乐。"
+
+[[zh.experience]]
+period = "2026.11–12"
+title = "CubeSandbox"
+icon = "cubesandbox"
+detail = "沙箱在新节点启动后，用户请求仍可能被发往旧节点。我在跨节点恢复流程中加入了路由校验，确认 Redis 中的路由可用且指向新节点后再完成切换。每次重建使用独立的存储卷名，避免回收旧实例时误删新数据。"
+highlight = "我还给 Go SDK 增加了流式上传和命令输出回调。调用方可以边读边传大文件，无需把整个文件载入内存。构建和测试运行期间，用户也能实时看到日志。"
+more = "我还改进了 CubeOps 的导入任务重试机制。每次领取任务都会生成一个新令牌，防止旧进程恢复后覆盖新进程的进度。存储方面，我为 S3 存储桶增加了可配置的寻址方式。"
+links = [
+  { label = "跨节点恢复", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
+  { label = "导入任务重试", url = "https://github.com/TencentCloud/CubeSandbox/pull/2470" },
+  { label = "流式上传", url = "https://github.com/TencentCloud/CubeSandbox/pull/2268" },
+  { label = "命令输出", url = "https://github.com/TencentCloud/CubeSandbox/pull/2210" },
+  { label = "S3 寻址", url = "https://github.com/TencentCloud/CubeSandbox/pull/2300" },
+]
+
+[[zh.experience]]
+period = "2026.12"
+title = "Dify"
+icon = "dify"
+detail = "用户取消等待后，Dify 的 Agent 运行时原本仍会反复查询任务状态。我把轮询绑定到请求上下文，客户端断开后就停止查询。后台任务照常运行，用户重连后还能从上次读到的位置继续获取输出。"
+more = "我还修复了 Go 服务与 Python SDK 之间的兼容性问题。没有匹配任务时，服务端现在返回空数组，Python 客户端可以正常解析空列表。"
+links = [
+  { label = "取消等待", url = "https://github.com/langgenius/dify/pull/48411" },
+  { label = "空列表兼容", url = "https://github.com/langgenius/dify/pull/48410" },
+]
+
+[[zh.projects]]
+period = "2026.12"
+title = "HowAgentic-Go"
+icon = "howagentic-go"
+detail = "我用 Go 和 Docker 搭建了一个单机 Agent 沙箱。Agent 重启后能按执行 ID 取回结果，结果不明时会留下交接记录，避免重复执行。"
+more = "在 SQLite 迁移任务中模拟中断，并用同一套任务验证工作区隔离、并发调度和运行预算。"
+links = [{ label = "代码与实验说明", url = "https://github.com/enonnay/how-agentic-sandbox-go" }]
+
+[en]
+intro = "I work on Go backends, cloud-native systems, and infrastructure for AI agents. I focus on sandbox isolation, task scheduling, and recovery after failures."
+bio = "I’ve always liked figuring out how software works under the hood. I started with Linux and networking, moved on to containers and sandboxes, and lately I’ve been exploring how AI agents run. I mostly write Go and learn by building projects and contributing to open source. In my spare time, I enjoy cybersecurity challenges, compete in the occasional CTF, and report vulnerabilities through community programs."
+home_heading = "Open source contributions"
+
+[en.interests]
+"University" = "Beijing University of Posts and Telecommunications"
+"Research" = "I’m exploring how to measure the reliability of AI agents and refining my own AI-native workflow. I’m particularly interested in how people and agents share responsibility for code review, how to define the scope of a task, and what counts as evidence that it’s done. “Intelligence is cheap. Show me the verification.”"
+"Cybersecurity" = "I’m studying Linux permissions, process isolation, and memory safety. I’m also getting hands-on experience with AI reverse engineering."
+"Competitions and practice" = "I placed fifth in TSCTF-J and have submitted several vulnerability reports to EDUSRC."
+"Music" = "I’m a huge music fan, and I’m learning to make my own music too."
+
+[[en.experience]]
+period = "Nov–Dec 2026"
+title = "CubeSandbox"
+icon = "cubesandbox"
+detail = "A sandbox could be running on a new node while requests still went to the old one. I added a check that the route in Redis is usable and points to the new node before the switch completes. I also gave each generation its own volume names so cleanup leaves the new data intact."
+highlight = "I added streaming uploads and command output callbacks to the Go SDK. Clients can upload large files without loading them entirely into memory, and users can follow build and test logs as they arrive."
+more = "In CubeOps, I gave each claim on an import job a unique token so a stalled worker can’t overwrite another worker’s progress when it resumes. I also made S3 bucket addressing configurable."
+links = [
+  { label = "Node recovery", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
+  { label = "Import retries", url = "https://github.com/TencentCloud/CubeSandbox/pull/2470" },
+  { label = "File uploads", url = "https://github.com/TencentCloud/CubeSandbox/pull/2268" },
+  { label = "Command output", url = "https://github.com/TencentCloud/CubeSandbox/pull/2210" },
+  { label = "S3 addressing", url = "https://github.com/TencentCloud/CubeSandbox/pull/2300" },
+]
+
+[[en.experience]]
+period = "Dec 2026"
+title = "Dify"
+icon = "dify"
+detail = "Dify’s agent runtime kept polling for command results after the client disconnected. I tied polling to the wait request so cancellation stops the checks and leaves the job running. Clients can reconnect and resume reading output where they left off."
+more = "I also fixed a compatibility issue between the Go service and the Python SDK. When no jobs match, the service now returns an empty array that the SDK can parse."
+links = [
+  { label = "Wait cancellation", url = "https://github.com/langgenius/dify/pull/48411" },
+  { label = "Empty job lists", url = "https://github.com/langgenius/dify/pull/48410" },
+]
+
+[[en.projects]]
+period = "Dec 2026"
+title = "HowAgentic-Go"
+icon = "howagentic-go"
+detail = "I built a single-host agent sandbox with Go and Docker. After a restart, the agent retrieves results by execution ID and flags uncertain outcomes for review to avoid repeating work."
+more = "The same SQLite migration tasks serve as tests for recovery after interruptions, workspace isolation, scheduling, and execution budgets."
+links = [{ label = "Code and experiments", url = "https://github.com/enonnay/how-agentic-sandbox-go" }]

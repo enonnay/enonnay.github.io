@@ -1,0 +1,22 @@
+name = "Enonnay"
+github = "https://github.com/enonnay"
+email = ""
+pick = "one-source"
+
+[zh]
+intro = "一边研究 Agent 如何可靠地工作，一边记录那些值得再想一遍的问题。"
+bio = "一个用来预览不同文字长度和内容层级的个人空间。这一页的履历仅用于展示排版。"
+experience = [
+  {period="2026", title="个人站设计与实现", detail="用一套 Markdown 内容生成多种阅读入口，比较长文与短记的排版。"},
+  {period="2025", title="开源协作与技术写作", detail="整理问题复现、代码审阅与验证记录，尝试把一次修改写成一篇完整的复盘。"},
+  {period="2024", title="学习与实验", detail="把零散的实验和阅读记录串成主题笔记。"},
+]
+
+[en]
+intro = "Exploring how agents work reliably, and writing about questions worth a second look."
+bio = "A preview of the layout for a personal profile. The timeline below contains illustrative entries only."
+experience = [
+  {period="2026", title="Designing a personal site", detail="Exploring long-form reading and short notes generated from a single Markdown collection."},
+  {period="2025", title="Open source and technical writing", detail="Turning a reproduction, a review and the checks behind a change into a readable case study."},
+  {period="2024", title="Learning in public", detail="Connecting experiments and reading notes into a series."},
+]

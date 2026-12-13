@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import contact, resume %}
+{% block title %}{{ t.about }} · {{ site.name }}{% endblock %}
+{% block content %}
+<section class="column">
+  <h1>{{ t.about }} {{ site.name }}</h1>
+  <p class="lead">{{ profile.bio }}</p>
+  <h2>{{ profile.get('home_heading', t.cv) }}</h2>
+  {{ resume(profile.experience, zh) }}
+  {% if profile.get('projects') %}
+  <h2>{{ t.projects }}</h2>
+  {{ resume(profile.projects, zh) }}
+  {% endif %}
+  {% if profile.get('interests') %}
+  <h2>{{ t.interests }}</h2>
+  {% if profile.interests is mapping %}
+  <dl class="interests">
+    {% for topic, text in profile.interests.items() %}
+    <dt>{{ topic }}</dt>
+    <dd>{{ text }}</dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  {% for line in profile.interests %}
+  <p class="interest">{{ line }}</p>
+  {% endfor %}
+  {% endif %}
+  {% endif %}
+  <h2 id="contact">{{ '联系方式' if zh else t.contact }}</h2>
+  <div class="contacts">
+    {{ contact('github', 'GitHub', site.github.removeprefix('https://'), site.github) }}
+    {% if site.email %}{{ contact('email', '邮箱' if zh else 'Email', site.email, 'mailto:' ~ site.email) }}{% endif %}
+    {% if site.get('x') %}{{ contact('x', 'X', '@' ~ site.x, 'https://x.com/' ~ site.x) }}{% endif %}
+    {% if site.get('wechat') %}{{ contact('wechat', '微信号' if zh else 'WeChat ID', site.wechat) }}{% endif %}
+  </div>
+</section>
+{% endblock %}

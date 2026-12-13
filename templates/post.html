@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block content %}
+<article class="column">
+  <p class="meta"><time datetime="{{ post.date }}">{{ post.date }}</time><span>{{ t[post.kind] }}</span></p>
+  <h1>{{ post.title }}</h1>
+  <div class="prose">{{ post.body }}</div>
+  <p class="after"><a href="{{ nav('blog.html') }}">{{ '返回全部文章' if zh else 'All writing' }}</a></p>
+</article>
+{% endblock %}

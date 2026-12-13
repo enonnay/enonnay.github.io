@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import entry, resume %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ '你好，我是' if zh else 'Hello, I’m' }} <em>{{ site.name }}</em>{{ '。' if zh else '.' }}</h1>
+    <p>{{ profile.intro }}</p>
+    <a class="with-icon profile-link" href="{{ site.github }}" rel="me">{{ icon('github') }}{{ site.github.removeprefix('https://') }}</a>
+  </div>
+  {% include 'gopher.svg' %}
+</section>
+<section>
+  <div class="section-head">
+    <h2>{{ profile.get('home_heading', t.cv) }}</h2>
+    <a href="{{ nav('about.html') }}">{{ t.resume if profile.experience else t.about }}</a>
+  </div>
+  {{ resume(profile.experience[:2], zh, true) }}
+</section>
+{% if profile.get('projects') %}
+<section class="block">
+  <div class="section-head"><h2>{{ t.projects }}</h2></div>
+  {{ resume(profile.projects, zh, true) }}
+</section>
+{% endif %}
+{% if latest %}
+<div class="pair">
+  {% for key, item in [('pick', pick), ('latest', latest)] if item %}
+    <section class="block" data-slot="{{ key }}">
+      <h2>{{ t[key] }}</h2>
+      {{ entry(item, t, href, languages) }}
+    </section>
+  {% endfor %}
+</div>
+{% endif %}
+<a class="archive" href="{{ nav('blog.html') }}">{{ '浏览全部文章' if zh else 'All writing' }}</a>
+{% endblock %}
