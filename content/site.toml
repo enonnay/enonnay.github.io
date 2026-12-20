@@ -7,26 +7,42 @@ wechat = "yanfq0"
 pick = ""
 
 [zh]
-intro = "我用 Go 开发云原生后端和 AI Agent 基础设施。最近的工作集中在沙箱隔离、任务调度和故障恢复。"
+intro = "我在北京邮电大学读本科，主要用 Go 开发云原生后端和 AI Agent 基础设施。最近关注沙箱隔离、任务调度和故障恢复。"
 bio = "一直热衷于软件底层。从 Linux、计算机网络到容器和沙箱，最近在研究 AI Agent 的运行环境。平时主要用 Go开发，喜欢通过写项目和参与开源来学习。折腾网络安全，偶尔做做 CTF/公益src"
 home_heading = "开源贡献"
 
 [zh.interests]
-"学校" = "北京邮电大学"
+"学校" = "北京邮电大学（本科在读）"
 "研究兴趣" = "我在研究如何评测 AI Agent 的可靠性，也在打磨自己的 AI Native Workflow。我尤其关注人与 Agent 在 Code Review 中的分工，以及如何划清交付边界、制定验收标准。 “Intelligence is cheap. Show me the verification.”"
 "网络安全" = "我在学 Linux 权限管理、进程隔离和内存安全，也在做一些 AI 逆向工程实践。"
 "竞赛与实践" = "我在 TSCTF-J 中获得第五名，向教育行业漏洞报告平台（EDUSRC）提交过多份漏洞报告。"
 "音乐" = "我是个重度音乐发烧友，也在学着自己做音乐。"
 
 [[zh.experience]]
+period = "2026.12"
+title = "LoopX"
+icon = "loopx"
+detail = "Workbench 重启后，有些已经完成的定时任务会显示为“已中断”。我让调度器按会话 ID 和轮次 ID 从 SQLite 找回执行结果，无需重跑任务。"
+more = "我还修复了修改定时任务名称时丢失会话绑定的问题。在 7 个改名场景中，修复前只有 1 个场景能沿用原会话，修复后 7 个都能保留上下文。"
+links = [
+  { label = "重启恢复", url = "https://github.com/loopx-project/loopx/pull/11575" },
+  { label = "保留会话绑定", url = "https://github.com/loopx-project/loopx/pull/11518" },
+  { label = "定时会话保护", url = "https://github.com/loopx-project/loopx/pull/11615" },
+  { label = "归档前检查", url = "https://github.com/loopx-project/loopx/pull/11517" },
+  { label = "工作目录修改", url = "https://github.com/loopx-project/loopx/pull/11407" },
+  { label = "不完整响应", url = "https://github.com/loopx-project/loopx/pull/11408" },
+]
+
+[[zh.experience]]
 period = "2026.11–12"
 title = "CubeSandbox"
 icon = "cubesandbox"
-detail = "沙箱在新节点启动后，用户请求仍可能被发往旧节点。我在跨节点恢复流程中加入了路由校验，确认 Redis 中的路由可用且指向新节点后再完成切换。每次重建使用独立的存储卷名，避免回收旧实例时误删新数据。"
-highlight = "我还给 Go SDK 增加了流式上传和命令输出回调。调用方可以边读边传大文件，无需把整个文件载入内存。构建和测试运行期间，用户也能实时看到日志。"
-more = "我还改进了 CubeOps 的导入任务重试机制。每次领取任务都会生成一个新令牌，防止旧进程恢复后覆盖新进程的进度。存储方面，我为 S3 存储桶增加了可配置的寻址方式。"
+detail = "沙箱迁移后，请求仍可能发往旧节点。我在切换前校验 Redis 路由，并为每次重建分配独立的存储卷名，避免回收旧实例时误删新数据。"
+highlight = "Cubelet 重启后，如果查询共享镜像超时，系统会重试查询，避免将已发布的快照误判为失败。"
+more = "我为 Go SDK 增加了流式上传和命令输出回调，也为 S3 存储桶增加了可配置的寻址方式。在 CubeOps 中，每次领取导入任务都会生成一个新令牌，防止旧进程恢复后覆盖新进程的进度。"
 links = [
   { label = "跨节点恢复", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
+  { label = "快照状态重试", url = "https://github.com/TencentCloud/CubeSandbox/pull/2703" },
   { label = "导入任务重试", url = "https://github.com/TencentCloud/CubeSandbox/pull/2470" },
   { label = "流式上传", url = "https://github.com/TencentCloud/CubeSandbox/pull/2268" },
   { label = "命令输出", url = "https://github.com/TencentCloud/CubeSandbox/pull/2210" },
@@ -53,26 +69,42 @@ more = "在 SQLite 迁移任务中模拟中断，并用同一套任务验证工�
 links = [{ label = "代码与实验说明", url = "https://github.com/enonnay/how-agentic-sandbox-go" }]
 
 [en]
-intro = "I work on Go backends, cloud-native systems, and infrastructure for AI agents. I focus on sandbox isolation, task scheduling, and recovery after failures."
+intro = "I’m an undergraduate at Beijing University of Posts and Telecommunications. I build cloud-native backends and AI agent infrastructure in Go, focusing on sandbox isolation, task scheduling, and failure recovery."
 bio = "I’ve always liked figuring out how software works under the hood. I started with Linux and networking, moved on to containers and sandboxes, and lately I’ve been exploring how AI agents run. I mostly write Go and learn by building projects and contributing to open source. In my spare time, I enjoy cybersecurity challenges, compete in the occasional CTF, and report vulnerabilities through community programs."
 home_heading = "Open source contributions"
 
 [en.interests]
-"University" = "Beijing University of Posts and Telecommunications"
+"University" = "Beijing University of Posts and Telecommunications (undergraduate)"
 "Research" = "I’m exploring how to measure the reliability of AI agents and refining my own AI-native workflow. I’m particularly interested in how people and agents share responsibility for code review, how to define the scope of a task, and what counts as evidence that it’s done. “Intelligence is cheap. Show me the verification.”"
 "Cybersecurity" = "I’m studying Linux permissions, process isolation, and memory safety. I’m also getting hands-on experience with AI reverse engineering."
 "Competitions and practice" = "I placed fifth in TSCTF-J and have submitted several vulnerability reports to EDUSRC."
 "Music" = "I’m a huge music fan, and I’m learning to make my own music too."
 
 [[en.experience]]
+period = "Dec 2026"
+title = "LoopX"
+icon = "loopx"
+detail = "After a restart, Workbench could report a completed scheduled task as interrupted. I updated the scheduler to recover the result from SQLite using the original thread and turn IDs, without running the task again."
+more = "I also fixed a bug that could detach a scheduled task from its conversation when someone renamed it. In seven browser tests, the next run kept its original thread in one case before the fix and all seven afterward."
+links = [
+  { label = "Run recovery", url = "https://github.com/loopx-project/loopx/pull/11575" },
+  { label = "Thread binding", url = "https://github.com/loopx-project/loopx/pull/11518" },
+  { label = "Scheduled threads", url = "https://github.com/loopx-project/loopx/pull/11615" },
+  { label = "Archive checks", url = "https://github.com/loopx-project/loopx/pull/11517" },
+  { label = "Working directory", url = "https://github.com/loopx-project/loopx/pull/11407" },
+  { label = "Incomplete responses", url = "https://github.com/loopx-project/loopx/pull/11408" },
+]
+
+[[en.experience]]
 period = "Nov–Dec 2026"
 title = "CubeSandbox"
 icon = "cubesandbox"
-detail = "A sandbox could be running on a new node while requests still went to the old one. I added a check that the route in Redis is usable and points to the new node before the switch completes. I also gave each generation its own volume names so cleanup leaves the new data intact."
-highlight = "I added streaming uploads and command output callbacks to the Go SDK. Clients can upload large files without loading them entirely into memory, and users can follow build and test logs as they arrive."
-more = "In CubeOps, I gave each claim on an import job a unique token so a stalled worker can’t overwrite another worker’s progress when it resumes. I also made S3 bucket addressing configurable."
+detail = "Requests could still reach the old node after a sandbox moved. I added a Redis route check before the switch and gave each rebuild distinct volume names so cleanup leaves the new data intact."
+highlight = "After a Cubelet restart, a timeout while checking a shared image could mark a published snapshot as failed. The system now retries the status check without publishing the snapshot again."
+more = "I added streaming uploads and command output callbacks to the Go SDK and made S3 bucket addressing configurable. In CubeOps, I gave each claim on an import job a unique token so a stalled worker can’t overwrite another worker’s progress when it resumes."
 links = [
   { label = "Node recovery", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
+  { label = "Snapshot status retries", url = "https://github.com/TencentCloud/CubeSandbox/pull/2703" },
   { label = "Import retries", url = "https://github.com/TencentCloud/CubeSandbox/pull/2470" },
   { label = "File uploads", url = "https://github.com/TencentCloud/CubeSandbox/pull/2268" },
   { label = "Command output", url = "https://github.com/TencentCloud/CubeSandbox/pull/2210" },
