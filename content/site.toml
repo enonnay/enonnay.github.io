@@ -22,7 +22,8 @@ home_heading = "开源贡献"
 period = "2026.12"
 title = "LoopX"
 icon = "loopx"
-detail = "Workbench 重启后，有些已经完成的定时任务会显示为“已中断”。我让调度器按会话 ID 和轮次 ID 从 SQLite 找回执行结果，无需重跑任务。"
+detail = "Workbench 退出时，调度器可能在 Agent 完成任务前停止监听。即使完成事件已经写入 SQLite，调度记录仍停在 running，重启后任务就会被误判为中断。"
+highlight = "我用会话 ID 和轮次 ID 匹配这次执行的 turn.done 事件，恢复任务状态和结束时间。恢复过程只更新原记录，不会重新执行任务，也不会误用同一会话中其他轮次的结果。"
 more = "我还修复了修改定时任务名称时丢失会话绑定的问题。在 7 个改名场景中，修复前只有 1 个场景能沿用原会话，修复后 7 个都能保留上下文。"
 links = [
   { label = "重启恢复", url = "https://github.com/loopx-project/loopx/pull/11575" },
@@ -37,8 +38,8 @@ links = [
 period = "2026.11–12"
 title = "CubeSandbox"
 icon = "cubesandbox"
-detail = "沙箱迁移后，请求仍可能发往旧节点。我在切换前校验 Redis 路由，并为每次重建分配独立的存储卷名，避免回收旧实例时误删新数据。"
-highlight = "Cubelet 重启后，如果查询共享镜像超时，系统会重试查询，避免将已发布的快照误判为失败。"
+detail = "沙箱跨节点重建时，新实例启动和流量切换可能不同步。我在提交节点变更前校验 Redis 路由，确认它指向新节点。写时复制（CoW）卷的名称里也加入了重建代次，避免清理旧实例时误删新卷。"
+highlight = "我还修复了快照状态误判。Cubelet 重启后，如果查询共享镜像超时，Master 会重试查询。在模拟首次查询超时的回归测试中，第二次查询返回 ready，没有触发重复发布。"
 more = "我为 Go SDK 增加了流式上传和命令输出回调，也为 S3 存储桶增加了可配置的寻址方式。在 CubeOps 中，每次领取导入任务都会生成一个新令牌，防止旧进程恢复后覆盖新进程的进度。"
 links = [
   { label = "跨节点恢复", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
@@ -64,8 +65,9 @@ links = [
 period = "2026.12"
 title = "HowAgentic-Go"
 icon = "howagentic-go"
-detail = "我用 Go 和 Docker 搭建了一个单机 Agent 沙箱。Agent 重启后能按执行 ID 取回结果，结果不明时会留下交接记录，避免重复执行。"
-more = "在 SQLite 迁移任务中模拟中断，并用同一套任务验证工作区隔离、并发调度和运行预算。"
+detail = "我用 Go 和 Docker 实现了一个单机 Agent 执行沙箱，把命令执行交给独立的常驻服务 sandboxd。Agent 中途退出，容器内的命令仍能跑完。重启后，Agent 凭原幂等键取回输出和退出码。"
+highlight = "如果 SQLite 事务已经提交，sandboxd 却在记录结果前崩溃，服务重启后会冻结工作区，等待人工核对。我分别中断 Agent 和执行服务，通过 Docker 的 exec_start 事件确认，两种故障场景下迁移命令都只启动了一次。"
+more = "同一套迁移任务还用来验证工作区隔离、并发调度和运行预算。"
 links = [{ label = "代码与实验说明", url = "https://github.com/enonnay/how-agentic-sandbox-go" }]
 
 [en]
@@ -84,7 +86,8 @@ home_heading = "Open source contributions"
 period = "Dec 2026"
 title = "LoopX"
 icon = "loopx"
-detail = "After a restart, Workbench could report a completed scheduled task as interrupted. I updated the scheduler to recover the result from SQLite using the original thread and turn IDs, without running the task again."
+detail = "During Workbench shutdown, the scheduler could stop listening just before an agent finished a task. SQLite held the completion event, but the run was still marked as running. After a restart, Workbench reported it as interrupted."
+highlight = "I used the original thread and turn IDs to find the matching turn.done event and restore the outcome and finish time. Recovery updates only that run, without re-executing the task or picking up a later turn’s result."
 more = "I also fixed a bug that could detach a scheduled task from its conversation when someone renamed it. In seven browser tests, the next run kept its original thread in one case before the fix and all seven afterward."
 links = [
   { label = "Run recovery", url = "https://github.com/loopx-project/loopx/pull/11575" },
@@ -99,8 +102,8 @@ links = [
 period = "Nov–Dec 2026"
 title = "CubeSandbox"
 icon = "cubesandbox"
-detail = "Requests could still reach the old node after a sandbox moved. I added a Redis route check before the switch and gave each rebuild distinct volume names so cleanup leaves the new data intact."
-highlight = "After a Cubelet restart, a timeout while checking a shared image could mark a published snapshot as failed. The system now retries the status check without publishing the snapshot again."
+detail = "A rebuilt sandbox could start on a new node while traffic still went to the old one. I added a Redis route check before committing the placement change and gave each generation its own copy-on-write volume names so cleanup leaves the new volumes intact."
+highlight = "I also fixed a snapshot status bug. If a shared image lookup times out after Cubelet restarts, Master retries the lookup. In the regression test, the second check returned ready without publishing the snapshot again."
 more = "I added streaming uploads and command output callbacks to the Go SDK and made S3 bucket addressing configurable. In CubeOps, I gave each claim on an import job a unique token so a stalled worker can’t overwrite another worker’s progress when it resumes."
 links = [
   { label = "Node recovery", url = "https://github.com/TencentCloud/CubeSandbox/pull/2597" },
@@ -126,6 +129,7 @@ links = [
 period = "Dec 2026"
 title = "HowAgentic-Go"
 icon = "howagentic-go"
-detail = "I built a single-host agent sandbox with Go and Docker. After a restart, the agent retrieves results by execution ID and flags uncertain outcomes for review to avoid repeating work."
-more = "The same SQLite migration tasks serve as tests for recovery after interruptions, workspace isolation, scheduling, and execution budgets."
+detail = "I built a single-host agent sandbox in Go and Docker. A separate daemon, sandboxd, keeps commands running in their containers when the agent exits. After a restart, the agent uses the original idempotency key to retrieve the output and exit code."
+highlight = "If a SQLite transaction commits and sandboxd crashes before recording the result, the daemon freezes the workspace on restart for manual review. I traced Docker exec_start events in both failure tests and confirmed that the migration command started once in each."
+more = "The same migration tasks also test workspace isolation, scheduling, and execution budgets."
 links = [{ label = "Code and experiments", url = "https://github.com/enonnay/how-agentic-sandbox-go" }]
