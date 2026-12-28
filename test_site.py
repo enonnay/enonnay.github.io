@@ -134,6 +134,30 @@ class SiteChecks(unittest.TestCase):
         self.assertFalse((second / "posts" / "new-note.html").exists())
         self.assertNotIn("new-note.html",(second / "blog.html").read_text(encoding="utf-8"))
 
+    def test_only_publish_referenced_images(self):
+        posts = self.example / "posts"
+        assets = posts / "assets"
+        assets.mkdir()
+        (assets / "image.png").write_bytes(b"article image")
+        (assets / "private.jpg").write_bytes(b"draft image")
+        note = posts / "short-note.md"
+        raw = note.read_text(encoding="utf-8")
+        note.write_text(raw + "\n\n[![photo](assets/image.png)](assets/image.png)\n", encoding="utf-8")
+        (posts / "draft.md").write_text(raw.replace("draft = false", "draft = true")
+                                       + "\n\n![](assets/private.jpg)\n", encoding="utf-8")
+        out = self.base / "with-images"
+        generate(self.example, out)
+        self.links(out)
+        self.assertEqual((out / "posts/assets/image.png").read_bytes(), b"article image")
+        self.assertFalse((out / "posts/assets/private.jpg").exists())
+
+    def test_missing_post_image_fails_build(self):
+        note = self.example / "posts" / "short-note.md"
+        with note.open("a", encoding="utf-8") as stream:
+            stream.write("\n\n![photo](assets/missing.jpg)\n")
+        with self.assertRaisesRegex(ValueError, "missing.jpg"):
+            generate(self.example, self.base / "missing-image")
+
     def test_nonexistent_pick_fails_loudly(self):
         (self.example / "posts" / "one-source.md").unlink()
         with self.assertRaisesRegex(ValueError,"pick"):

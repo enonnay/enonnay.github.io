@@ -116,6 +116,9 @@ a.contact:is(:hover,:focus-visible) .app-icon,.cv a:is(:hover,:focus-visible) .a
 .prose li { margin: .35em 0 }
 .prose ol,.prose ul { padding-left: 1.5em }
 .prose img { max-width: 100%; height: auto }
+.prose p > a:only-child > img:only-child {
+  display: block; margin: 1.5rem auto; max-height: min(42rem, 78svh); cursor: zoom-in;
+}
 .prose pre,.prose table { display: block; max-width: 100%; overflow-x: auto }
 .prose table { border-collapse: collapse }
 .prose td,.prose th { border: 1px solid var(--rule); padding: .3rem .75rem }

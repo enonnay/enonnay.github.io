@@ -8,6 +8,7 @@ import re
 import shutil
 import tempfile
 import tomllib
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -36,6 +37,21 @@ def require(condition, message):
 def render_markdown(source):
     # Site Markdown is trusted author input, not visitor submissions.
     return Markup(markdown(source, extensions=["fenced_code", "tables", "sane_lists"]))
+
+
+class PostImages(HTMLParser):
+    """Collect only local images referenced by the published Markdown."""
+    def __init__(self):
+        super().__init__()
+        self.paths = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            src = dict(attrs).get("src") or ""
+            if src.startswith("assets/"):
+                require(re.fullmatch(r"assets/[\w.-]+\.(?:png|jpe?g|gif|webp|avif)", src, re.I),
+                        f"Invalid post image path: {src}")
+                self.paths.add(src)
 
 
 def load_posts(content):
@@ -115,8 +131,18 @@ def generate(content, out, demo=False):
             selected = [p for p in posts if kind == "all" or p["kind"] == kind]
             filename = "blog.html" if kind == "all" else f"{kind}.html"
             page("blog",filename,"blog",posts=selected,filter=kind)
+    images = PostImages()
     for post in posts:
         emit("post",post["path"],post["lang"],"blog",post=post)
+        images.feed(str(post["body"]))
+    images.close()
+    for path in sorted(images.paths):
+        src = content / "posts" / path
+        require(src.is_file() and src.resolve().is_relative_to((content / "posts").resolve()),
+                f"Missing or unsafe post image: {path}")
+        dest = out / "posts" / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
     return len(posts)
 
 
